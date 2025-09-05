@@ -1,0 +1,39 @@
+[Unit]
+Description=SSL Certificate Monitor Service
+Documentation=https://github.com/yourcompany/ssl-monitor
+After=network.target mysql.service
+Wants=mysql.service
+
+[Service]
+Type=forking
+User=ssl-monitor
+Group=ssl-monitor
+ExecStart=/usr/local/bin/ssl_monitor
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=30
+
+# Configurações de segurança
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log/ssl-monitor /var/lib/ssl-monitor
+
+# Configurações de recursos
+LimitNOFILE=65536
+MemoryAccounting=true
+MemoryMax=256M
+
+# Variáveis de ambiente
+Environment="SSL_MONITOR_CONFIG=/etc/ssl-monitor/config.conf"
+Environment="SSL_MONITOR_LOG_LEVEL=info"
+
+# Diretórios de trabalho
+WorkingDirectory=/var/lib/ssl-monitor
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=ssl-monitor
+
+[Install]
+WantedBy=multi-user.target

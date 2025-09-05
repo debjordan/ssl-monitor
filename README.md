@@ -2,7 +2,7 @@
 
 Um serviço robusto em C para monitoramento automático e renovação de certificados SSL/TLS.
 
-## 🚀 Características
+## Características
 
 - **Monitoramento Automático**: Verifica certificados SSL diretamente dos domínios
 - **Integração com Banco de Dados**: Armazena informações dos domínios no MySQL
@@ -12,7 +12,7 @@ Um serviço robusto em C para monitoramento automático e renovação de certifi
 - **Serviço Systemd**: Execução como daemon do sistema
 - **Configuração Flexível**: Arquivo de configuração centralizado
 
-## 📋 Requisitos
+## Requisitos
 
 ### Dependências do Sistema
 - **Sistema Operacional**: Ubuntu 18.04+, Debian 10+, CentOS 7+, ou RHEL 7+
@@ -44,7 +44,7 @@ sudo yum install -y \
     pkgconfig
 ```
 
-## 🛠️ Instalação
+## Instalação
 
 ### Método 1: Instalação Automática
 ```bash
@@ -68,7 +68,7 @@ make install-deps
 sudo make install
 ```
 
-## ⚙️ Configuração
+## Configuração
 
 ### 1. Banco de Dados
 
@@ -173,7 +173,7 @@ sudo -u ssl-monitor /usr/local/bin/ssl_monitor
 sudo -u ssl-monitor SSL_MONITOR_CONFIG=/path/to/config.conf /usr/local/bin/ssl_monitor
 ```
 
-## 📊 Monitoramento e Relatórios
+## Monitoramento e Relatórios
 
 ### Consultas Úteis SQL
 
@@ -270,7 +270,7 @@ sudo ufw allow out 443/tcp
 sudo ufw allow out 22/tcp
 ```
 
-## 📝 Estrutura de Arquivos
+## Estrutura de Arquivos
 
 ```
 /usr/local/bin/ssl_monitor              # Binário principal

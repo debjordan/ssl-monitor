@@ -1,0 +1,79 @@
+# Makefile para SSL Certificate Monitor
+
+CC = gcc
+CFLAGS = -Wall -Wextra -std=c99 -O2
+LDFLAGS = -lcurl -lssl -lcrypto -lmysqlclient -ljson-c -lssh2
+
+# Diretórios
+SRCDIR = src
+BUILDDIR = build
+BINDIR = bin
+
+# Arquivos
+TARGET = ssl_monitor
+SOURCES = ssl_monitor.c
+OBJECTS = $(BUILDDIR)/ssl_monitor.o
+
+INCLUDES = -I/usr/include/mysql -I/usr/include/json-c -I/usr/include/libssh2
+LIBDIRS = -L/usr/lib/x86_64-linux-gnu
+
+.PHONY: all clean install uninstall
+
+all: $(BINDIR)/$(TARGET)
+
+$(BINDIR)/$(TARGET): $(OBJECTS) | $(BINDIR)
+	$(CC) $(OBJECTS) -o $@ $(LIBDIRS) $(LDFLAGS)
+
+$(BUILDDIR)/ssl_monitor.o: ssl_monitor.c | $(BUILDDIR)
+	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+
+$(BUILDDIR):
+	mkdir -p $(BUILDDIR)
+
+$(BINDIR):
+	mkdir -p $(BINDIR)
+
+clean:
+	rm -rf $(BUILDDIR) $(BINDIR)
+
+# Instalar dependências no Ubuntu/Debian
+install-deps:
+	sudo apt-get update
+	sudo apt-get install -y \
+		build-essential \
+		libcurl4-openssl-dev \
+		libssl-dev \
+		libmysqlclient-dev \
+		libjson-c-dev \
+		libssh2-1-dev \
+		mysql-client
+
+install: $(BINDIR)/$(TARGET)
+	sudo cp $(BINDIR)/$(TARGET) /usr/local/bin/
+	sudo cp ssl_monitor.service /etc/systemd/system/
+	sudo systemctl daemon-reload
+	sudo systemctl enable ssl_monitor
+	@echo "Serviço instalado. Configure o banco de dados e execute: sudo systemctl start ssl_monitor"
+
+uninstall:
+	sudo systemctl stop ssl_monitor || true
+	sudo systemctl disable ssl_monitor || true
+	sudo rm -f /etc/systemd/system/ssl_monitor.service
+	sudo rm -f /usr/local/bin/$(TARGET)
+	sudo systemctl daemon-reload
+
+debug: $(BINDIR)/$(TARGET)
+	./$(BINDIR)/$(TARGET)
+
+check:
+	$(CC) $(CFLAGS) $(INCLUDES) -fsyntax-only ssl_monitor.c
+
+help:
+	@echo "Comandos disponíveis:"
+	@echo "  make                 - Compilar o programa"
+	@echo "  make install-deps    - Instalar dependências"
+	@echo "  make install         - Instalar o serviço"
+	@echo "  make uninstall       - Desinstalar o serviço"
+	@echo "  make debug           - Executar em modo debug"
+	@echo "  make clean           - Limpar arquivos de build"
+	@echo "  make check           - Verificar sintaxe"

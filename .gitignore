@@ -1,0 +1,377 @@
+# SSL Monitor Service - .gitignore
+
+# ===========================
+# Arquivos de Build
+# ===========================
+# Arquivos objeto
+*.o
+*.obj
+*.lo
+
+# Arquivos de library
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+
+# Executáveis
+ssl_monitor
+ssl_monitor_test
+ssl_monitor.exe
+*.exe
+
+# Diretórios de build
+build/
+bin/
+obj/
+.build/
+cmake-build-*/
+
+# Makefiles gerados
+Makefile.in
+configure
+config.status
+config.log
+autom4te.cache/
+
+# ===========================
+# Arquivos de Configuração Sensíveis
+# ===========================
+# Arquivos de configuração com dados reais
+config.conf
+ssl_monitor.conf
+database.conf
+
+# Credenciais e chaves
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa
+id_rsa.pub
+known_hosts
+authorized_keys
+
+# Senhas e tokens
+passwords.txt
+secrets.txt
+.env
+.env.*
+webhook_urls.txt
+
+# ===========================
+# Logs e Dados Runtime
+# ===========================
+# Arquivos de log
+*.log
+*.log.*
+logs/
+/var/log/ssl-monitor/
+
+# PIDs e sockets
+*.pid
+*.sock
+*.socket
+
+# Cache e dados temporários
+cache/
+tmp/
+temp/
+*.tmp
+*.cache
+.cache/
+
+# Dumps de banco de dados
+*.dump
+*.sql.backup
+database_backup_*.sql
+
+# ===========================
+# Arquivos de Teste
+# ===========================
+# Dados de teste
+test_*.conf
+test_*.log
+test_results/
+coverage/
+*.gcov
+*.gcda
+*.gcno
+
+# Banco de teste
+ssl_monitor_test
+test_ssl_monitor
+
+# Certificados de teste
+test_cert.pem
+test_key.pem
+*.crt
+*.csr
+
+# ===========================
+# IDEs e Editores
+# ===========================
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# CLion
+.idea/
+cmake-build-debug/
+cmake-build-release/
+
+# Vim
+*.swp
+*.swo
+*~
+.netrwhist
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# Nano
+*.save
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Atom
+.atom/
+
+# Eclipse CDT
+.metadata
+bin/
+tmp/
+*.tmp
+*.bak
+*.swp
+*~.nib
+local.properties
+.settings/
+.loadpath
+.recommenders
+.project
+.cproject
+
+# Code::Blocks
+*.depend
+*.layout
+*.cbp
+
+# Dev-C++
+*.dev
+
+# ===========================
+# Sistemas Operacionais
+# ===========================
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msm
+*.msp
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ===========================
+# Ferramentas de Debug
+# ===========================
+# GDB
+.gdb_history
+core
+core.*
+vgcore.*
+
+# Valgrind
+vgcore.*
+massif.out.*
+callgrind.out.*
+
+# AddressSanitizer
+*.dSYM/
+
+# ===========================
+# Documentação Gerada
+# ===========================
+# Doxygen
+html/
+latex/
+man/
+rtf/
+xml/
+Doxyfile.bak
+
+# Sphinx
+_build/
+_static/
+_templates/
+
+# ===========================
+# Pacotes e Distribuição
+# ===========================
+# Archives
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+*.zip
+*.7z
+*.rar
+
+# Debian packages
+*.deb
+*.dsc
+*.changes
+*.orig.tar.gz
+debian/files
+debian/*.log
+debian/*.substvars
+debian/.debhelper/
+
+# RPM packages
+*.rpm
+*.spec.backup
+rpmbuild/
+
+# Docker
+Dockerfile.local
+docker-compose.override.yml
+.dockerignore.local
+
+# ===========================
+# Arquivos de Sistema SSL Monitor Específicos
+# ===========================
+# Configurações locais de desenvolvimento
+config/local.conf
+scripts/local_*.sh
+sql/local_*.sql
+
+# Backups automáticos
+backup_*.sql
+config_backup_*.conf
+ssl_monitor_backup_*
+
+# Dados de produção (nunca versionar!)
+production_domains.sql
+prod_config.conf
+live_*.conf
+
+# Arquivos de migração temporários
+migration_*.tmp
+schema_diff_*.sql
+
+# ===========================
+# Arquivos de Performance e Profile
+# ===========================
+# Profiling
+gmon.out
+perf.data*
+*.prof
+
+# Memory leaks
+*.memcheck
+leak_*.log
+
+# ===========================
+# Compiladores e Toolchains
+# ===========================
+# GCC
+*.i
+*.s
+
+# Clang
+*.bc
+*.ll
+
+# Intel Compiler
+*.optrpt
+
+# Microsoft Visual C++
+*.VC.db
+*.VC.VC.opendb
+*.vcxproj.user
+
+# ===========================
+# Ferramentas de Análise
+# ===========================
+# Static analysis
+cppcheck-report.xml
+scan-build/
+.clang_complete
+compile_commands.json
+
+# Code coverage
+lcov.info
+coverage.xml
+htmlcov/
+
+# ===========================
+# Arquivos Específicos do Projeto
+# ===========================
+# Scripts personalizados (que podem conter dados sensíveis)
+deploy_*.sh
+backup_*.sh
+*_private.sh
+
+# Configurações específicas do ambiente
+.env.local
+.env.development
+.env.production
+
+# Arquivos de teste grandes
+large_test_*.sql
+bulk_domains_*.sql
+
+# Chaves de teste (mesmo sendo teste, melhor não versionar)
+test_keys/
+dev_keys/
+
+# Arquivos de monitoramento local
+monitor_*.pid
+status_*.tmp
+
+# ===========================
+# Comentários Importantes
+# ===========================
+# LEMBRE-SE:
+# - NUNCA versione senhas ou chaves privadas
+# - Arquivos de configuração devem ter versões .example
+# - Dados de produção nunca devem estar no repositório
+# - Use variáveis de ambiente para dados sensíveis
+# - Mantenha backups fora do controle de versão
