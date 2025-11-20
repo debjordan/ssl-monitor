@@ -1,25 +1,31 @@
-# SSL Certificate Monitor Service
+Here is the full translation to English:
 
-Um serviço robusto em C para monitoramento automático e renovação de certificados SSL/TLS.
+---
 
-## Características
+# **SSL Certificate Monitor Service**
 
-- **Monitoramento Automático**: Verifica certificados SSL diretamente dos domínios
-- **Integração com Banco de Dados**: Armazena informações dos domínios no MySQL
-- **Alertas Microsoft Teams**: Notificações automáticas quando certificados estão próximos do vencimento
-- **Renovação Automática**: Executa comandos Certbot via SSH para renovar certificados
-- **Logs Detalhados**: Sistema completo de logging com rotação automática
-- **Serviço Systemd**: Execução como daemon do sistema
-- **Configuração Flexível**: Arquivo de configuração centralizado
+A robust C service for automatic monitoring and renewal of SSL/TLS certificates.
 
-## Requisitos
+## Features
 
-### Dependências do Sistema
-- **Sistema Operacional**: Ubuntu 18.04+, Debian 10+, CentOS 7+, ou RHEL 7+
-- **Compilador**: GCC com suporte a C99
-- **Banco de Dados**: MySQL 5.7+ ou MariaDB 10.2+
+* **Automatic Monitoring**: Checks SSL certificates directly from domains
+* **Database Integration**: Stores domain information in MySQL
+* **Microsoft Teams Alerts**: Automatic notifications when certificates are close to expiring
+* **Automatic Renewal**: Executes Certbot commands via SSH to renew certificates
+* **Detailed Logs**: Full logging system with automatic rotation
+* **Systemd Service**: Runs as a system daemon
+* **Flexible Configuration**: Centralized configuration file
 
-### Bibliotecas de Desenvolvimento
+## Requirements
+
+### System Dependencies
+
+* **Operating System**: Ubuntu 18.04+, Debian 10+, CentOS 7+, or RHEL 7+
+* **Compiler**: GCC with C99 support
+* **Database**: MySQL 5.7+ or MariaDB 10.2+
+
+### Development Libraries
+
 ```bash
 # Ubuntu/Debian
 sudo apt-get install -y \
@@ -44,49 +50,54 @@ sudo yum install -y \
     pkgconfig
 ```
 
-## Instalação
+## Installation
 
-### Método 1: Instalação Automática
+### Method 1: Automatic Installation
+
 ```bash
-# Clonar ou baixar os arquivos
+# Clone or download files
 git clone <repository-url>
 cd ssl-monitor
 
-# Executar script de instalação
+# Run installation script
 sudo ./install.sh install
 ```
 
-### Método 2: Instalação Manual
+### Method 2: Manual Installation
+
 ```bash
-# 1. Compilar o programa
+# 1. Compile the program
 make
 
-# 2. Instalar dependências
+# 2. Install dependencies
 make install-deps
 
-# 3. Instalar o serviço
+# 3. Install the service
 sudo make install
 ```
 
-## Configuração
+## Configuration
 
-### 1. Banco de Dados
+### 1. Database
 
-Executar o script SQL para criar as tabelas:
+Run the SQL script to create the tables:
+
 ```bash
 mysql -u root -p < database_schema.sql
 ```
 
-Alterar a senha do usuário SSL:
+Change the SSL user password:
+
 ```sql
 ALTER USER 'ssl_user'@'localhost' IDENTIFIED BY '****';
 ```
 
-### 2. Arquivo de Configuração
+### 2. Configuration File
 
-Editar `/etc/ssl-monitor/config.conf`:
+Edit `/etc/ssl-monitor/config.conf`:
+
 ```ini
-# Banco de dados
+# Database
 DB_HOST=localhost
 DB_USER=ssl_user
 DB_PASS=****
@@ -94,108 +105,111 @@ DB_NAME=ssl_monitor
 DB_PORT=3306
 
 # Teams Webhook
-TEAMS_WEBHOOK_URL=https://outlook.office.com/webhook/SEU_WEBHOOK_URL
+TEAMS_WEBHOOK_URL=https://outlook.office.com/webhook/YOUR_WEBHOOK_URL
 
-# Configurações de monitoramento
-CHECK_INTERVAL=3600          # Intervalo em segundos (1 hora)
-ALERT_THRESHOLD_DAYS=14      # Alertar quando restam X dias
-MAX_RENEWAL_ATTEMPTS=3       # Tentativas máximas de renovação
-ENABLE_AUTO_RENEWAL=1        # 1=ativo, 0=desativo
+# Monitoring settings
+CHECK_INTERVAL=3600          # Interval in seconds (1 hour)
+ALERT_THRESHOLD_DAYS=14      # Trigger alert when X days remain
+MAX_RENEWAL_ATTEMPTS=3       # Max renewal attempts
+ENABLE_AUTO_RENEWAL=1        # 1=enabled, 0=disabled
 
 # Logs
 LOG_LEVEL=info
 LOG_FILE=/var/log/ssl-monitor/ssl_monitor.log
 ```
 
-### 3. Configurar Webhook do Microsoft Teams
+### 3. Configure Microsoft Teams Webhook
 
-1. No Teams, vá para o canal desejado
-2. Clique nos três pontos (...) → Connectors
-3. Procure por "Incoming Webhook" e configure
-4. Copie a URL gerada para o arquivo de configuração
+1. In Teams, go to the desired channel
+2. Click on the three dots (...) → Connectors
+3. Look for "Incoming Webhook" and configure it
+4. Copy the generated URL into the configuration file
 
-### 4. Configurar Chaves SSH
+### 4. Configure SSH Keys
 
 ```bash
-# Gerar chave SSH para o usuário ssl-monitor
+# Generate SSH key for ssl-monitor user
 sudo -u ssl-monitor ssh-keygen -t rsa -b 4096 -f /var/lib/ssl-monitor/.ssh/id_rsa
 
-# Copiar a chave pública para os servidores
-ssh-copy-id -i /var/lib/ssl-monitor/.ssh/id_rsa.pub user@servidor.com
+# Copy public key to servers
+ssh-copy-id -i /var/lib/ssl-monitor/.ssh/id_rsa.pub user@server.com
 ```
 
-### 5. Adicionar Domínios
+### 5. Add Domains
 
 ```sql
 INSERT INTO domains (domain, server_ip, ssh_user, ssh_key) VALUES
-('exemplo.com', '192.168.1.100', 'root', '/var/lib/ssl-monitor/.ssh/id_rsa'),
-('api.exemplo.com', '192.168.1.101', 'ubuntu', '/var/lib/ssl-monitor/.ssh/id_rsa');
+('example.com', '192.168.1.100', 'root', '/var/lib/ssl-monitor/.ssh/id_rsa'),
+('api.example.com', '192.168.1.101', 'ubuntu', '/var/lib/ssl-monitor/.ssh/id_rsa');
 ```
 
-## 🔧 Uso
+## 🔧 Usage
 
-### Gerenciar o Serviço
+### Manage the Service
+
 ```bash
-# Iniciar o serviço
+# Start service
 sudo systemctl start ssl_monitor
 
-# Parar o serviço
+# Stop service
 sudo systemctl stop ssl_monitor
 
-# Reiniciar o serviço
+# Restart service
 sudo systemctl restart ssl_monitor
 
-# Ver status
+# Check status
 sudo systemctl status ssl_monitor
 
-# Habilitar inicialização automática
+# Enable autostart
 sudo systemctl enable ssl_monitor
 ```
 
-### Monitorar Logs
+### Monitor Logs
+
 ```bash
-# Ver logs em tempo real
+# Real-time logs
 sudo journalctl -u ssl_monitor -f
 
-# Ver logs dos últimos 100 linhas
+# Last 100 lines
 sudo journalctl -u ssl_monitor -n 100
 
-# Ver logs do arquivo específico
+# Specific log file
 sudo tail -f /var/log/ssl-monitor/ssl_monitor.log
 ```
 
-### Executar Manualmente (Debug)
+### Run Manually (Debug)
+
 ```bash
-# Executar uma verificação manual
+# Run a manual check
 sudo -u ssl-monitor /usr/local/bin/ssl_monitor
 
-# Executar com configuração específica
+# Run with a specific config
 sudo -u ssl-monitor SSL_MONITOR_CONFIG=/path/to/config.conf /usr/local/bin/ssl_monitor
 ```
 
-## Monitoramento e Relatórios
+## Monitoring and Reports
 
-### Consultas Úteis SQL
+### Useful SQL Queries
 
 ```sql
--- Ver status de todos os domínios
+-- View status of all domains
 SELECT * FROM ssl_status_report;
 
--- Ver domínios próximos do vencimento
+-- Domains close to expiration
 SELECT domain, days_until_expiry, expiry_date
 FROM ssl_status_report
 WHERE days_until_expiry <= 30
 ORDER BY days_until_expiry;
 
--- Ver histórico de verificações
+-- Check history
 SELECT d.domain, sc.check_date, sc.days_until_expiry, sc.status
 FROM domains d
 JOIN ssl_checks sc ON d.id = sc.domain_id
-WHERE d.domain = 'exemplo.com'
+WHERE d.domain = 'example.com'
 ORDER BY sc.check_date DESC
 LIMIT 10;
 
--- Ver estatísticas gerais
+-- General statistics
 SELECT
     COUNT(*) as total_domains,
     SUM(CASE WHEN days_until_expiry <= 7 THEN 1 ELSE 0 END) as critical,
@@ -204,170 +218,178 @@ SELECT
 FROM ssl_status_report;
 ```
 
-### Dashboard Simples (Opcional)
+### Simple Dashboard (Optional)
 
-Criar um script para dashboard em HTML:
+Create an HTML dashboard script:
+
 ```bash
 #!/bin/bash
-# dashboard.sh - Gerar relatório HTML simples
+# dashboard.sh - Generate simple HTML report
 
 mysql -u ssl_user -p ssl_monitor -H -e "
 SELECT
-    domain as 'Domínio',
+    domain as 'Domain',
     CASE
-        WHEN days_until_expiry <= 0 THEN 'EXPIRADO'
-        WHEN days_until_expiry <= 7 THEN 'CRÍTICO'
-        WHEN days_until_expiry <= 14 THEN 'ALERTA'
-        WHEN days_until_expiry <= 30 THEN 'ATENÇÃO'
+        WHEN days_until_expiry <= 0 THEN 'EXPIRED'
+        WHEN days_until_expiry <= 7 THEN 'CRITICAL'
+        WHEN days_until_expiry <= 14 THEN 'ALERT'
+        WHEN days_until_expiry <= 30 THEN 'ATTENTION'
         ELSE 'OK'
     END as 'Status',
-    days_until_expiry as 'Dias Restantes',
-    expiry_date as 'Data de Expiração',
-    last_check as 'Última Verificação'
+    days_until_expiry as 'Days Remaining',
+    expiry_date as 'Expiration Date',
+    last_check as 'Last Check'
 FROM ssl_status_report
 ORDER BY days_until_expiry;
 " > /var/www/html/ssl-report.html
 ```
 
-## 🧪 Testes
+## 🧪 Tests
 
-Execute os testes automatizados:
+Run automated tests:
+
 ```bash
-# Executar todos os testes
+# Run all tests
 ./test.sh all
 
-# Executar testes específicos
-./test.sh compile    # Teste de compilação
-./test.sh db         # Teste de banco de dados
-./test.sh ssl        # Teste de verificação SSL
-./test.sh webhook    # Teste de webhook
+# Run specific tests
+./test.sh compile    # Compilation test
+./test.sh db         # Database test
+./test.sh ssl        # SSL verification test
+./test.sh webhook    # Webhook test
 ```
 
-## 🔒 Segurança
+## 🔒 Security
 
-### Recomendações de Segurança
+### Security Recommendations
 
-1. **Permissões de Arquivo**:
+1. **File Permissions**:
+
    ```bash
    sudo chmod 600 /etc/ssl-monitor/config.conf
    sudo chmod 600 /var/lib/ssl-monitor/.ssh/id_rsa
    ```
 
-2. **Usuário Dedicado**: O serviço executa como usuário `ssl-monitor` com privilégios mínimos
+2. **Dedicated User**: The service runs as the `ssl-monitor` user with minimal privileges
 
-3. **Chaves SSH**: Use chaves SSH dedicadas apenas para renovação de certificados
+3. **SSH Keys**: Use dedicated SSH keys exclusively for certificate renewal
 
-4. **Webhook**: Use HTTPS para webhooks do Teams
+4. **Webhook**: Use HTTPS for Teams webhooks
 
-5. **Banco de Dados**: Configure conexões SSL para MySQL em produção
+5. **Database**: Enable SSL connections to MySQL in production
 
 ### Firewall
+
 ```bash
-# Permitir conexões de saída HTTPS (443)
+# Allow outbound HTTPS (443)
 sudo ufw allow out 443/tcp
 
-# Permitir conexões SSH para servidores remotos
+# Allow outbound SSH connections to remote servers
 sudo ufw allow out 22/tcp
 ```
 
-## Estrutura de Arquivos
+## File Structure
 
 ```
-/usr/local/bin/ssl_monitor              # Binário principal
+/usr/local/bin/ssl_monitor              # Main binary
 /etc/ssl-monitor/
-    ├── config.conf                     # Configuração principal
+    ├── config.conf                     # Main configuration
 /var/lib/ssl-monitor/
     ├── .ssh/
-    │   ├── id_rsa                      # Chave privada SSH
-    │   └── id_rsa.pub                  # Chave pública SSH
+    │   ├── id_rsa                      # SSH private key
+    │   └── id_rsa.pub                  # SSH public key
 /var/log/ssl-monitor/
-    ├── ssl_monitor.log                 # Log principal
-    └── ssl_monitor.log.1               # Logs rotacionados
-/etc/systemd/system/ssl_monitor.service # Arquivo de serviço
-/etc/logrotate.d/ssl-monitor            # Configuração logrotate
+    ├── ssl_monitor.log                 # Main log
+    └── ssl_monitor.log.1               # Rotated logs
+/etc/systemd/system/ssl_monitor.service # Service file
+/etc/logrotate.d/ssl-monitor            # Logrotate config
 ```
 
 ## 🐛 Troubleshooting
 
-### Problemas Comuns
+### Common Issues
 
-1. **Erro de Compilação**:
+1. **Compilation Error**:
+
    ```bash
-   # Verificar dependências
+   # Check dependencies
    ./test.sh compile
 
-   # Instalar dependências faltando
+   # Install missing dependencies
    make install-deps
    ```
 
-2. **Erro de Conexão com Banco**:
+2. **Database Connection Error**:
+
    ```bash
-   # Testar conexão manualmente
+   # Test connection manually
    mysql -u ssl_user -p ssl_monitor -e "SELECT 1;"
 
-   # Verificar configurações
+   # Check settings
    grep DB_ /etc/ssl-monitor/config.conf
    ```
 
-3. **Erro de Verificação SSL**:
-   ```bash
-   # Testar manualmente
-   openssl s_client -connect exemplo.com:443 -servername exemplo.com
+3. **SSL Verification Error**:
 
-   # Verificar conectividade
-   curl -I https://exemplo.com
+   ```bash
+   # Test manually
+   openssl s_client -connect example.com:443 -servername example.com
+
+   # Check connectivity
+   curl -I https://example.com
    ```
 
-4. **Webhook não Funciona**:
+4. **Webhook Not Working**:
+
    ```bash
-   # Testar webhook manualmente
-   curl -X POST "SEU_WEBHOOK_URL" \
+   # Test webhook manually
+   curl -X POST "YOUR_WEBHOOK_URL" \
         -H "Content-Type: application/json" \
-        -d '{"text":"Teste"}'
+        -d '{"text":"Test"}'
    ```
 
-5. **SSH não Conecta**:
-   ```bash
-   # Testar conexão SSH
-   sudo -u ssl-monitor ssh -i /var/lib/ssl-monitor/.ssh/id_rsa user@servidor
+5. **SSH Failing**:
 
-   # Verificar permissões da chave
+   ```bash
+   # Test SSH connection
+   sudo -u ssl-monitor ssh -i /var/lib/ssl-monitor/.ssh/id_rsa user@server
+
+   # Check key permissions
    ls -la /var/lib/ssl-monitor/.ssh/
    ```
 
-### Logs de Debug
+### Debug Logs
 
-Para ativar logs detalhados:
 ```bash
-# Alterar nível de log no config.conf
+# Enable detailed logs
 LOG_LEVEL=debug
 
-# Reiniciar serviço
+# Restart service
 sudo systemctl restart ssl_monitor
 
-# Acompanhar logs
+# Follow logs
 sudo journalctl -u ssl_monitor -f
 ```
 
-## 📚 Referências
+## 📚 References
 
-- [OpenSSL Documentation](https://www.openssl.org/docs/)
-- [libcurl Documentation](https://curl.se/libcurl/)
-- [MySQL C API](https://dev.mysql.com/doc/c-api/8.0/en/)
-- [libssh2 Documentation](https://www.libssh2.org/)
-- [Certbot Documentation](https://certbot.eff.org/docs/)
-
+* OpenSSL Documentation
+* libcurl Documentation
+* MySQL C API
+* libssh2 Documentation
+* Certbot Documentation
 
 ## ✨ Changelog
 
 ### v1.0.0 (2025-01-XX)
-- ✨ Versão inicial
-- 🔐 Verificação automática de certificados SSL
-- 📧 Alertas via Microsoft Teams
-- 🔄 Renovação automática via Certbot
-- 📊 Sistema de logs e relatórios
-- 🛡️ Execução como serviço systemd
+
+* Initial release
+* Automatic SSL certificate verification
+* Microsoft Teams alerts
+* Automatic renewal via Certbot
+* Logging and reporting system
+* Systemd service execution
 
 ---
 
-**Desenvolvido com ❤️ para automatizar o gerenciamento de certificados SSL**
+**Built with ❤️ to automate SSL certificate management**
